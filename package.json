@@ -1,0 +1,21 @@
+{
+  "name": "vibecheck-quizzes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-generated multiple-choice personality quizzes you can create, play, and share.",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.72.0",
+    "express": "^5.1.0",
+    "zod": "^4.4.3"
+  }
+}

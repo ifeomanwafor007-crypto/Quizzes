@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vibe Check — AI quiz maker</title>
+    <meta
+      name="description"
+      content="Type any topic and get a shareable multiple-choice personality quiz, written by Claude."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔮</text></svg>"
+    />
+  </head>
+  <body>
+    <main id="app">
+      <!-- HOME -->
+      <section class="screen is-active" data-screen="home">
+        <header class="hero">
+          <p class="eyebrow">Vibe Check</p>
+          <h1>Make a quiz about<br /><span id="topic-cycler">anything</span></h1>
+          <p class="lede">
+            Type a topic. Claude writes the questions, the outcomes and the
+            slightly-too-accurate description. Then send it to your group chat.
+          </p>
+        </header>
+
+        <form id="topic-form" class="topic-form" autocomplete="off">
+          <label class="sr-only" for="topic">Quiz topic</label>
+          <input
+            id="topic"
+            name="topic"
+            type="text"
+            maxlength="200"
+            placeholder="which friend group type are you"
+            required
+          />
+          <button type="submit" class="btn btn-primary">Make it</button>
+        </form>
+
+        <div class="suggestions" id="suggestions" aria-label="Topic ideas"></div>
+
+        <details class="key-panel" id="key-panel">
+          <summary>
+            <span class="key-status" id="key-status">Checking setup…</span>
+          </summary>
+          <div class="key-panel-body">
+            <p>
+              Quizzes are written by <code id="model-name">claude-opus-5</code>.
+              If this server has no key of its own, you can use yours — it is
+              sent with your request, used once, and never stored on the server.
+            </p>
+            <label class="sr-only" for="api-key">Anthropic API key</label>
+            <div class="key-row">
+              <input
+                id="api-key"
+                type="password"
+                placeholder="sk-ant-…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button type="button" class="btn btn-ghost" id="key-save">Use key</button>
+            </div>
+            <label class="checkbox">
+              <input type="checkbox" id="key-remember" />
+              Remember it in this browser
+            </label>
+            <p class="fineprint">
+              Or
+              <button type="button" class="linkish" id="play-offline">
+                play the built-in quiz
+              </button>
+              with no key at all.
+            </p>
+          </div>
+        </details>
+
+        <section class="shelf" id="shelf" hidden>
+          <h2>Your quizzes</h2>
+          <div class="shelf-items" id="shelf-items"></div>
+        </section>
+      </section>
+
+      <!-- LOADING -->
+      <section class="screen" data-screen="loading">
+        <div class="loader">
+          <div class="orb" aria-hidden="true">🔮</div>
+          <h2 id="loading-topic">Writing your quiz…</h2>
+          <p class="loading-line" id="loading-line">Consulting the vibes</p>
+        </div>
+      </section>
+
+      <!-- PLAY -->
+      <section class="screen" data-screen="play">
+        <div class="play-head">
+          <button class="btn btn-ghost btn-back" id="quit-quiz">← Back</button>
+          <div class="progress">
+            <div class="progress-bar"><span id="progress-fill"></span></div>
+            <p class="progress-text" id="progress-text">Question 1 of 8</p>
+          </div>
+        </div>
+        <h2 class="question" id="question-text"></h2>
+        <div class="options" id="options"></div>
+        <button class="btn btn-ghost btn-prev" id="prev-question" hidden>
+          ← Previous question
+        </button>
+      </section>
+
+      <!-- RESULT -->
+      <section class="screen" data-screen="result">
+        <div class="result-card" id="result-card">
+          <p class="result-eyebrow" id="result-eyebrow"></p>
+          <div class="result-emoji" id="result-emoji"></div>
+          <h2 class="result-name" id="result-name"></h2>
+          <p class="result-tagline" id="result-tagline"></p>
+          <p class="result-description" id="result-description"></p>
+          <div class="breakdown" id="breakdown"></div>
+        </div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="share-result">Share this quiz</button>
+          <button class="btn btn-ghost" id="retake">Take it again</button>
+          <button class="btn btn-ghost" id="new-quiz">Make another</button>
+        </div>
+        <p class="share-hint" id="share-hint" role="status"></p>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
